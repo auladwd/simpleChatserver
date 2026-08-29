@@ -1,0 +1,25 @@
+# ============================================================
+# Dockerfile.dev  –  simple-express-backend  (Development)
+#
+# Purpose : dev-environment container with live reload via tsx
+# Base    : node:20-alpine
+# Port    : 5000
+# ============================================================
+
+FROM node:20-alpine AS dev
+
+WORKDIR /app
+
+# Install all dependencies (including devDependencies for tsx)
+COPY package*.json ./
+RUN npm install
+
+# Copy source (can be overridden by volume mount in docker-compose)
+COPY . .
+
+EXPOSE 5000
+
+ENV NODE_ENV=development
+
+# Use tsx watch for hot-reload during development
+CMD ["npx", "tsx", "watch", "src/server.ts"]

@@ -1,0 +1,38 @@
+# ============================================================
+# CI Pipeline – simple-express-backend
+#
+# Triggers : push to dev, stage, prod branches + PRs
+# Steps    : install → typecheck → build
+# ============================================================
+
+name: CI – Backend
+
+on:
+  push:
+    branches: [dev, stage, prod]
+  pull_request:
+    branches: [dev, stage, prod]
+
+jobs:
+  ci:
+    name: Typecheck · Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type-check
+        run: npm run typecheck
+
+      - name: Production build (validation)
+        run: npm run build
